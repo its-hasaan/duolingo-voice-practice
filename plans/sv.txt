@@ -1,0 +1,111 @@
+# Practice plan for Gemini voice calls.
+#
+# Format:   ## Topic name
+#           Swedish question | English meaning | Example answer in Swedish
+#
+# Every sync checks each Swedish question and example answer against your Duolingo words.
+# A question with even one word you haven't learned is left out of the Gemini file
+# (the sync tells you which ones), and comes back automatically once you learn the word.
+# Text in [square brackets] is a blank for you to fill in, and isn't checked.
+# Lines starting with # are notes and are ignored. You can add your own questions.
+
+## 1. Hej! (greetings)
+Hej! Hur mår du? | Hi! How are you? | Jag mår bra, tack.
+Vad heter du? | What is your name? | Jag heter [my name].
+Är du trött idag? | Are you tired today? | Nej, jag är inte trött.
+Är du lycklig idag? | Are you happy today? | Ja, jag är lycklig.
+Är du nervös? | Are you nervous? | Nej, jag är lugn.
+Trevligt att träffas! | Nice to meet you! | Trevligt att träffas!
+Hej då! Vi ses! | Bye! See you! | Hej då!
+
+## 2. Ja eller nej? (easy yes / no)
+Har du en katt? | Do you have a cat? | Nej, jag har ingen katt.
+Har du en hund? | Do you have a dog? | Ja, jag har en hund.
+Har du en bil? | Do you have a car? | Ja, jag har en bil.
+Har du en mobil? | Do you have a cell phone? | Ja, jag har en mobil.
+Är du student? | Are you a student? | Ja, jag är student.
+Är det kallt idag? | Is it cold today? | Ja, det är kallt.
+Är det soligt idag? | Is it sunny today? | Nej, det är inte soligt.
+Är du sportig? | Are you athletic? | Ja, jag är sportig.
+
+## 3. Familj (family)
+Har du en bror? | Do you have a brother? | Ja, jag har en bror.
+Har du en syster? | Do you have a sister? | Ja, jag har en syster.
+Hur många syskon har du? | How many siblings do you have? | Jag har två syskon.
+Vad heter din mamma? | What is your mom's name? | Min mamma heter [namn].
+Vad heter din pappa? | What is your dad's name? | Min pappa heter [namn].
+Bor du med din familj? | Do you live with your family? | Ja, jag bor med min familj.
+Är din bror gammal eller ung? | Is your brother old or young? | Han är ung.
+Har du en kusin? | Do you have a cousin? | Ja, jag har en kusin.
+
+## 4. Mat och dryck (food and drink)
+Dricker du kaffe? | Do you drink coffee? | Ja, jag dricker kaffe.
+Dricker du kaffe med mjölk? | Do you drink coffee with milk? | Ja, med mjölk.
+Dricker du te med socker? | Do you drink tea with sugar? | Nej, jag dricker te utan socker.
+Gillar du pizza? | Do you like pizza? | Ja, jag gillar pizza.
+Gillar du lax? | Do you like salmon? | Ja, jag gillar lax.
+Gillar du surströmming? | Do you like fermented herring? | Nej, jag gillar inte surströmming.
+Vad dricker du på morgonen? | What do you drink in the morning? | Jag dricker te på morgonen.
+Vill du ha vatten eller juice? | Do you want water or juice? | Jag vill ha vatten, tack.
+Vill du ha en smörgås? | Do you want a sandwich? | Ja, tack!
+Vill du ha glass? | Do you want ice cream? | Ja, tack!
+Är maten god? | Is the food good? | Ja, maten är god.
+Lagar du mat? | Do you cook? | Ja, jag lagar mat ibland.
+
+## 5. Var? (places)
+Var bor du? | Where do you live? | Jag bor i [stad].
+Bor du i en lägenhet eller ett hus? | Do you live in an apartment or a house? | Jag bor i en lägenhet.
+Var är banken? | Where is the bank? | Banken är där, till höger.
+Var är toaletten? | Where is the toilet? | Toaletten är till vänster.
+Finns det en park i närheten? | Is there a park nearby? | Ja, det finns en park i närheten.
+Är det långt borta? | Is it far away? | Nej, det är nära.
+Bor du nära en tunnelbanestation? | Do you live near a subway station? | Ja, jag bor nära en tunnelbanestation.
+Finns det ett bibliotek i din stad? | Is there a library in your city? | Ja, det finns ett bibliotek.
+
+## 6. Språk och skola (languages and school)
+Pratar du svenska? | Do you speak Swedish? | Ja, jag pratar lite svenska.
+Pratar du engelska? | Do you speak English? | Ja, jag pratar engelska.
+Pluggar du svenska varje dag? | Do you study Swedish every day? | Ja, jag pluggar svenska varje dag.
+Är svenska svårt? | Is Swedish hard? | Ja, lite.
+Läser du böcker? | Do you read books? | Ja, jag läser böcker ibland.
+Har du läxa idag? | Do you have homework today? | Nej, jag har ingen läxa idag.
+Studerar du på universitet? | Do you study at university? | Ja, jag studerar på universitet.
+
+## 7. Jobb och vardag (work and daily life)
+Jobbar du? | Do you work? | Ja, jag jobbar.
+Jobbar du på ett kontor? | Do you work in an office? | Ja, jag jobbar på ett kontor.
+Åker du buss eller tunnelbana? | Do you go by bus or subway? | Jag åker buss.
+Åker du tåg ofta? | Do you often go by train? | Nej, inte ofta.
+Tränar du? | Do you exercise? | Ja, jag tränar ofta.
+Städar du hemma? | Do you clean at home? | Ja, jag städar ibland.
+Vilar du på kvällen? | Do you rest in the evening? | Ja, jag vilar på kvällen.
+Lyssnar du på musik? | Do you listen to music? | Ja, jag lyssnar på musik varje dag.
+
+## 8. Fritid (free time)
+Spelar du fotboll? | Do you play soccer? | Nej, jag spelar tennis.
+Spelar du gitarr eller piano? | Do you play guitar or piano? | Jag spelar gitarr.
+Gillar du att simma? | Do you like to swim? | Ja, jag gillar att simma.
+Dansar du? | Do you dance? | Ja, jag dansar ibland.
+Sjunger du? | Do you sing? | Nej, jag sjunger inte.
+Ritar du? | Do you draw? | Ja, jag ritar ibland.
+Cyklar du? | Do you cycle? | Ja, jag cyklar varje dag.
+Tittar du på film på kvällen? | Do you watch movies in the evening? | Ja, jag tittar på film på kvällen.
+Går du på bio ofta? | Do you often go to the cinema? | Nej, inte ofta.
+
+## 9. Kläder (clothes)
+Är din tröja röd? | Is your sweater red? | Nej, min tröja är svart.
+Har du en jacka? | Do you have a jacket? | Ja, jag har en jacka.
+Är jackan varm? | Is the jacket warm? | Ja, jackan är varm.
+Är dina skor nya? | Are your shoes new? | Ja, mina skor är nya.
+Är skjortan dyr eller billig? | Is the shirt expensive or cheap? | Den är billig.
+Har du en hatt? | Do you have a hat? | Nej, jag har ingen hatt.
+Gillar du din keps? | Do you like your cap? | Ja, jag gillar min keps.
+
+## 10. Idag och imorgon (today and tomorrow)
+Jobbar du imorgon? | Do you work tomorrow? | Nej, jag jobbar inte imorgon.
+Är det varmt idag? | Is it warm today? | Nej, det är kallt.
+Är du hemma på kvällen? | Are you at home in the evening? | Ja, jag är hemma på kvällen.
+Kommer du imorgon? | Are you coming tomorrow? | Ja, jag kommer imorgon.
+Har du en fest imorgon? | Do you have a party tomorrow? | Nej, inte imorgon.
+Vill du fika imorgon? | Do you want to have coffee tomorrow? | Ja, självklart!
+Vill du simma i sjön? | Do you want to swim in the lake? | Ja, det är soligt idag.

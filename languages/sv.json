@@ -1,0 +1,11 @@
+{
+  "name": "Swedish",
+  "coach_words": ["Hej", "Bra!", "Toppen!", "Ja", "Nej", "Tack", "Okej", "Hej då"],
+  "praise": "Bra!",
+  "endings": ["r", "n", "en", "et", "t", "a", "na", "ar", "er", "or", "arna", "erna", "orna", "s"],
+  "stem_endings": {
+    "a": ["", "er", "an", "or", "orna", "ar", "e"],
+    "e": ["ar", "arna", "en"]
+  },
+  "extra_known_words": []
+}

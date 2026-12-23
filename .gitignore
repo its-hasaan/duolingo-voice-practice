@@ -1,0 +1,17 @@
+# Secrets: your Duolingo login key lives in .env
+.env
+.env.*
+!.env.example
+
+# Your personal words, plans and results
+data/
+history/
+output/
+plans/*.local.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
