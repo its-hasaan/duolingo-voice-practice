@@ -1,10 +1,10 @@
-"""Sync your Duolingo vocabulary into a file you can give to Gemini for voice practice.
+"""Sync your Duolingo vocabulary into a file you can give to Claude for voice practice.
 
 Works for any Duolingo course. Run it (or double-click sync.bat) every couple of weeks. Each run:
   1. Fetches every word Duolingo says you've learned in your active course.
   2. Merges them into data/<language>/vocab_master.json (words are never removed;
      each keeps the date it first appeared).
-  3. Writes <Language>_for_Gemini.md, <Language>_vocab.csv and <Language>_plan_prompt.md to output/.
+  3. Writes <Language>_for_Claude.md, <Language>_vocab.csv and <Language>_plan_prompt.md to output/.
   4. Saves the raw fetch to history/<language>/ for safety.
 
 Uses only the Python standard library. Settings live in .env, language rules in
@@ -476,7 +476,7 @@ def _allowed_words(language: dict) -> str:
 
 
 def quiz_instructions(language: dict, helper: str) -> list[str]:
-    """How Gemini should run the call when there is a practice plan."""
+    """How Claude should run the call when there is a practice plan."""
     name = language["name"]
     praise = f"say \"{language['praise']}\"" if language["praise"] else f"praise me with one {name} word"
     return [
@@ -522,7 +522,7 @@ def quiz_instructions(language: dict, helper: str) -> list[str]:
 
 
 def drill_instructions(language: dict, helper: str) -> list[str]:
-    """How Gemini should run the call when there is no practice plan yet: single words only."""
+    """How Claude should run the call when there is no practice plan yet: single words only."""
     name = language["name"]
     return [
         f"You are my {name} WORD COACH, not a chat partner. You lead a drill of the words listed below.",
@@ -568,7 +568,7 @@ def render_markdown(master: dict, info: dict, today: str, focus_days: int, langu
     name_line = f"My name is {learner_name}. " if learner_name else ""
     instructions = (quiz_instructions if plan else drill_instructions)(language, helper)
     lines += [
-        "## Instructions for you (Gemini)",
+        "## Instructions for you (Claude)",
         "",
         f"{name_line}I am a beginner in {name} and I can't hold a conversation yet. This is a voice call. "
         + instructions[0],
@@ -728,10 +728,10 @@ def run() -> int:
     if checking:
         plan, dropped = check_plan(plan, known_forms(master, language), language)
     file_name = re.sub(r"[^\w-]+", "_", language["name"])
-    gemini_file = OUTPUT_DIR / f"{file_name}_for_Gemini.md"
+    claude_file = OUTPUT_DIR / f"{file_name}_for_Claude.md"
     csv_file = OUTPUT_DIR / f"{file_name}_vocab.csv"
     prompt_file = OUTPUT_DIR / f"{file_name}_plan_prompt.md"
-    gemini_file.write_text(render_markdown(master, info, today, focus_days, language, env.get("LEARNER_NAME", ""),
+    claude_file.write_text(render_markdown(master, info, today, focus_days, language, env.get("LEARNER_NAME", ""),
                                            plan, checking), encoding="utf-8")
     write_csv(master, csv_file, today, focus_days, language, info["from_language"])
     prompt_file.write_text(render_plan_prompt(master, info, language), encoding="utf-8")
@@ -763,13 +763,13 @@ def run() -> int:
         drive_path = Path(drive)
         try:
             drive_path.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(gemini_file, drive_path / gemini_file.name)
+            shutil.copy2(claude_file, drive_path / claude_file.name)
             shutil.copy2(csv_file, drive_path / csv_file.name)
             print(f"  Copied to: {drive_path}")
         except OSError as exc:
             print(f"  Skipped the DRIVE_FOLDER copy ({exc}). The local files are fine.")
 
-    print(f"\nDone. Upload this file to Gemini:\n  {gemini_file}")
+    print(f"\nDone. Upload this file to Claude:\n  {claude_file}")
     return 0
 
 

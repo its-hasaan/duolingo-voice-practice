@@ -228,7 +228,7 @@ class FullRunTests(unittest.TestCase):
             root = Path(tmp)
             self.run_sync(root, "es", [lex("hablar", "speak")])
             self.run_sync(root, "nl-NL", [lex("huis", "house")])
-            spanish = (root / "output/Spanish_for_Gemini.md").read_text(encoding="utf-8")
+            spanish = (root / "output/Spanish_for_Claude.md").read_text(encoding="utf-8")
             dutch = json.loads((root / "data/nl-NL/vocab_master.json").read_text(encoding="utf-8"))
             self.assertIn("WORD COACH", spanish)
             self.assertIn("hablar = speak", spanish)
@@ -243,7 +243,7 @@ class FullRunTests(unittest.TestCase):
             (root / "plans/en.local.txt").write_text("## 1. Food\nDo you drink tea? | x | Yes.\n", encoding="utf-8")
             words = [lex(w, "x") for w in ("do", "you", "drink", "yes")]
             self.run_sync(root, "en", words, "es")
-            out = root / "output/English_for_Gemini.md"
+            out = root / "output/English_for_Claude.md"
             self.assertIn("WORD COACH", out.read_text(encoding="utf-8"))  # "tea" is unknown
             self.run_sync(root, "en", words, "es", PLAN_CHECK="off")
             text = out.read_text(encoding="utf-8")

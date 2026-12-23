@@ -1,10 +1,10 @@
-# Practice plan for Gemini voice calls.
+# Practice plan for Claude voice calls.
 #
 # Format:   ## Topic name
 #           Swedish question | English meaning | Example answer in Swedish
 #
 # Every sync checks each Swedish question and example answer against your Duolingo words.
-# A question with even one word you haven't learned is left out of the Gemini file
+# A question with even one word you haven't learned is left out of the Claude file
 # (the sync tells you which ones), and comes back automatically once you learn the word.
 # Text in [square brackets] is a blank for you to fill in, and isn't checked.
 # Lines starting with # are notes and are ignored. You can add your own questions.

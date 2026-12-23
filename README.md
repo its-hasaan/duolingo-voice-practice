@@ -1,12 +1,12 @@
 # Duolingo Voice Practice
 
 Practise speaking the words you already know. This script collects every word you've learned on
-Duolingo and turns them into one file for [Gemini](https://gemini.google.com). Gemini then quizzes you
+Duolingo and turns them into one file for [Claude](https://claude.ai). Claude then quizzes you
 out loud, using your vocabulary instead of words you've never seen.
 
 It works with any Duolingo course and needs only Python: no packages to install.
 
-> **Unofficial.** This project isn't connected to Duolingo or Google. It uses Duolingo's private web
+> **Unofficial.** This project isn't connected to Duolingo or Anthropic. It uses Duolingo's private web
 > addresses, which can change without notice and which Duolingo's terms may not allow. Use it with
 > your own account and at your own risk.
 
@@ -15,13 +15,14 @@ It works with any Duolingo course and needs only Python: no packages to install.
 1. **Fetch.** The script signs in as you, using your login key, and reads the learned words of your active course.
 2. **Merge.** New words are added to your own list, with the date they first appeared. Words are never removed.
 3. **Check.** Practice questions with words you haven't learned are left out. They come back once you learn the words.
-4. **Write.** You get a file with instructions for Gemini, your questions and your words.
-5. **Talk.** You upload the file to Gemini and start a voice call.
+4. **Write.** You get a file with instructions for Claude, your questions and your words.
+5. **Talk.** You upload the file to Claude and start a voice call.
 
 ## Setup
 
 You need [Python 3.9 or newer](https://www.python.org/downloads/), a Duolingo account with at least
-one finished lesson, and access to Gemini Live.
+one finished lesson, and a [Claude](https://claude.ai) account. Voice mode is
+available on every Claude plan, including Free.
 
 1. **Download the project.** Click **Code → Download ZIP** on GitHub and unzip it, or clone it.
 2. **Create your settings file.** Copy `.env.example` and name the copy `.env`.
@@ -40,7 +41,16 @@ one finished lesson, and access to Gemini Live.
 2. Run the sync:
    - **Windows:** double-click `sync.bat`
    - **Mac or Linux:** run `python3 sync_vocab.py`
-3. Upload `output/<Language>_for_Gemini.md` to a normal Gemini chat and tap **Live**.
+3. Start a new chat in Claude, attach `output/<Language>_for_Claude.md` and send it with a message like
+   "Follow the instructions in this file. I'll switch to voice now."
+4. In the same chat, tap the **sound wave** icon to start voice mode, and say "start".
+
+Voice mode works in the Claude phone app, the desktop app and on the web. Anthropic says it works best on a phone.
+
+- **Need more time to answer?** Hands-free mode replies when you pause. Switch to push-to-talk to think for longer.
+- **Is your language supported?** Voice mode doesn't cover every Duolingo language, and languages other than
+  English are in beta. See [Anthropic's voice mode guide](https://support.claude.com/en/articles/11101966-using-voice-mode)
+  for the list and for how to set the voice language.
 
 Sync again every week or two to pick up new words.
 
@@ -48,12 +58,12 @@ During the call you can say:
 
 | Say | What happens |
 | --- | --- |
-| "help" | Gemini repeats the question slowly, translates it and gives you an answer to repeat |
-| "English" | Gemini translates what it just said (say the language you learn *from*) |
-| "next topic" or "topic 4" | Gemini changes topic |
-| "word drill" | Gemini practises your newest words |
+| "help" | Claude repeats the question slowly, translates it and gives you an answer to repeat |
+| "English" | Claude translates what it just said (say the language you learn *from*) |
+| "next topic" or "topic 4" | Claude changes topic |
+| "word drill" | Claude practises your newest words |
 
-After the call, type `review` in the chat to see what you struggled with.
+After the call, type `review` in the same chat to see what you struggled with.
 
 ## Use it for your language
 
@@ -94,8 +104,8 @@ To improve this, copy `languages/sv.json` to `languages/<code>.json` and change 
 
 | Key | Meaning |
 | --- | --- |
-| `coach_words` | Short words Gemini may always say, such as "hello" and "thanks" |
-| `praise` | What Gemini says after a good answer |
+| `coach_words` | Short words Claude may always say, such as "hello" and "thanks" |
+| `praise` | What Claude says after a good answer |
 | `endings` | Endings that can be added to a word |
 | `stem_endings` | Endings that replace a word's last letters: `"a": ["er"]` turns *dricka* into *dricker* |
 | `extra_known_words` | Words to treat as known, such as French *j* and *l* in *j'ai* and *l'eau* |
@@ -114,13 +124,13 @@ All settings are in `.env`. Only the first is required.
 | `LEARNER_NAME` | empty | Your name, for the coach to use |
 | `FOCUS_DAYS` | `14` | How many days a word counts as new |
 | `PLAN_CHECK` | `on` | `off` keeps questions with words you haven't learned |
-| `DRIVE_FOLDER` | empty | Also copy the Gemini file and spreadsheet here, such as to a Google Drive for Desktop folder |
+| `DRIVE_FOLDER` | empty | Also copy the Claude file and spreadsheet here, such as to a Google Drive for Desktop folder |
 
 ## Files
 
 | Path | Contents |
 | --- | --- |
-| `output/<Language>_for_Gemini.md` | The file to upload to Gemini |
+| `output/<Language>_for_Claude.md` | The file to upload to Claude |
 | `output/<Language>_vocab.csv` | Your words as a spreadsheet |
 | `output/<Language>_plan_prompt.md` | The prompt for making a practice plan |
 | `data/<code>/vocab_master.json` | Your full word list. Back this up if you care about the dates |
